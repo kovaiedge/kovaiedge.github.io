@@ -3,121 +3,264 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kovai Edge · open-source software for IoT and the edge</title>
-<meta name="description" content="Kovai Edge builds open-source infrastructure for IoT and edge computing, starting with IndiMQ, a lightweight MQTT broker in Rust, and its client libraries for C, C++ and Python.">
+<title>KovaiEdge · open-source technology at the edge</title>
+<meta name="description" content="KovaiEdge is an open-source community from Coimbatore for technology that runs close to the physical world: edge IoT, edge AI, OT security and nature tech. Home of the IndiMQ MQTT broker.">
 <link rel="canonical" href="https://kovaiedge.io/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Kovai Edge">
-<meta property="og:description" content="Open-source infrastructure for IoT and edge computing.">
+<meta property="og:title" content="KovaiEdge · open-source technology at the edge">
+<meta property="og:description" content="Open-source community from Coimbatore for edge IoT, edge AI, OT security and nature tech. Home of IndiMQ.">
 <meta property="og:url" content="https://kovaiedge.io/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230e1e3f'/%3E%3Cpath d='M9 8v16M9 16l9-8M12 13l8 11' stroke='%23fff' stroke-width='3' stroke-linecap='round' fill='none'/%3E%3Ccircle cx='24' cy='16' r='2.6' fill='%23fe9834'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Crect x='1' y='1' width='32' height='32' rx='9' fill='%2312142B'/%3E%3Cpath d='M10 23 L17 11 L24 23' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='17' cy='11' r='2.6' fill='%23F08A1C'/%3E%3Ccircle cx='10' cy='23' r='2.2' fill='%23fff'/%3E%3Ccircle cx='24' cy='23' r='2.2' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0c19);--ink:light-dark(#121427,#eceefa);--mute:light-dark(#555a78,#a6a9c8);--soft:light-dark(#f4f5fb,#121530);--card:light-dark(#fff,#111430);--line:light-dark(#e3e5f1,#252a4b);--indigo:light-dark(#2f33c8,#8286ff);--amber:#fe9834;--green:light-dark(#1b880e,#45ba2e);--deep:#0e1e3f}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
-h1,h2,h3{font-weight:800;line-height:1.1;letter-spacing:-.02em;margin:0}
-p{margin:0}a{color:var(--indigo)}
-code{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-size:14px}
-.wrap{max-width:1120px;margin:0 auto;padding:0 max(4.5vw,18px)}
-a:focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:6px}
-nav{border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;gap:18px;min-height:68px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px;color:var(--ink);text-decoration:none;letter-spacing:-.02em}
-.logo b{color:var(--amber);font-weight:inherit}
-nav .links{margin-left:auto;display:flex;gap:6px}
-nav .links a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15.5px;padding:8px 12px;border-radius:8px}
-nav .links a:hover{background:var(--soft)}
-.hero{padding:clamp(64px,10vw,128px) 0 clamp(56px,8vw,96px)}
-.eyebrow{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--indigo);display:inline-flex;align-items:center;gap:8px}
-.eyebrow::before{content:"";width:18px;height:3px;border-radius:2px;background:var(--amber)}
-.hero h1{font-size:clamp(40px,6vw,68px);max-width:16ch;margin:16px 0 20px}
-.hero p{color:var(--mute);font-size:clamp(18px,1.6vw,21px);max-width:60ch}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
-.btn{display:inline-flex;align-items:center;min-height:46px;padding:10px 20px;border-radius:10px;font-weight:600;text-decoration:none;border:1.5px solid var(--line);color:var(--ink)}
-.btn:hover{border-color:var(--indigo)}
-.btn.pri{background:var(--indigo);border-color:var(--indigo);color:#fff}
-section.soft{background:var(--soft);padding:clamp(56px,8vw,96px) 0}
-section h2{font-size:clamp(28px,3.4vw,40px);margin:12px 0 32px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:10px;text-decoration:none;color:var(--ink)}
-.card:hover{border-color:var(--indigo)}
-.card h3{font-size:20px}
-.card p{color:var(--mute);font-size:15.5px}
-.card .tag{font-size:12.5px;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:.08em}
-.card.main{grid-column:1/-1;background:var(--deep);border-color:var(--deep);color:#eef1fb}
-.card.main p{color:#c9cdf0}.card.main .tag{color:var(--amber)}
-.card.main code{color:#fff}
-.about{padding:clamp(56px,8vw,96px) 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:32px}
-.about p{color:var(--mute)}
-footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mute);font-size:14.5px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between}
-footer a{color:var(--mute)}
+body{margin:0;background:#FFFFFF}
+a{color:#2B2FC7;text-decoration:none}a:hover{color:#1C1F8F;text-decoration:underline}
+</style>
+<style>
+@media (max-width:640px){h1{font-size:40px!important}h2{font-size:30px!important}section>div,section{padding-top:56px!important;padding-bottom:56px!important}}
+a:focus-visible{outline:3px solid #F08A1C;outline-offset:2px;border-radius:6px}
 </style>
 </head>
 <body>
-<nav><div class="wrap">
-  <a class="logo" href="/">Kovai<b>Edge</b></a>
-  <div class="links">
-    <a href="/indiMQ/">IndiMQ</a>
-    <a href="https://github.com/kovaiedge">GitHub</a>
-  </div>
-</div></nav>
+<div style="font-family: Inter, system-ui, sans-serif; color: #12142B; background: #FFFFFF; min-height: 100vh">
 
-<main>
-<header class="hero"><div class="wrap">
-  <span class="eyebrow">Open source · IoT · Edge</span>
-  <h1>Open-source infrastructure for connected devices</h1>
-  <p>Kovai Edge builds the messaging layer that sensors, gateways and industrial machines talk through: small, fast and free to run anywhere, from a Raspberry Pi to a cluster.</p>
-  <div class="cta">
-    <a class="btn pri" href="/indiMQ/">Explore IndiMQ</a>
-    <a class="btn" href="https://github.com/kovaiedge">View on GitHub</a>
-  </div>
-</div></header>
-
-<section class="soft" id="projects"><div class="wrap">
-  <span class="eyebrow">Projects</span>
-  <h2>What we build</h2>
-  <div class="grid">
-    <a class="card main" href="/indiMQ/">
-      <span class="tag">Broker · Apache-2.0</span>
-      <h3>IndiMQ</h3>
-      <p>A lightweight open-source MQTT 3.1.1 and 5 broker in Rust: one small binary with clustering, persistence, SQL rules, Sparkplug B, MQTT-SN, QUIC and a web dashboard.</p>
-    </a>
-    <a class="card" href="https://github.com/kovaiedge/indimq-c">
-      <span class="tag">Client library</span>
-      <h3>indimq-c</h3>
-      <p>MQTT client for C.</p>
-    </a>
-    <a class="card" href="https://github.com/kovaiedge/indimq-cpp">
-      <span class="tag">Client library</span>
-      <h3>indimq-cpp</h3>
-      <p>MQTT client for C++.</p>
-    </a>
-    <a class="card" href="https://github.com/kovaiedge/indimq-python">
-      <span class="tag">Client library</span>
-      <h3>indimq-python</h3>
-      <p>MQTT client for Python.</p>
-    </a>
-  </div>
-</div></section>
-
-<div class="wrap about">
-  <div>
-    <span class="eyebrow">About</span>
-    <h2>Open source from Coimbatore</h2>
-  </div>
-  <div>
-    <p>Kovai is the Tamil name for Coimbatore, where Kovai Edge is based. Everything we publish is open source and developed in the open on GitHub. Issues, pull requests and questions are welcome.</p>
-    <p style="margin-top:14px">Get in touch: <a href="mailto:hello@kovaiedge.io">hello@kovaiedge.io</a></p>
-  </div>
+<!-- Nav -->
+<header style="border-bottom: 1px solid #E6E8F0">
+<nav aria-label="Main" style="max-width: 1200px; margin: 0 auto; padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="/" style="display: flex; align-items: center; gap: 10px; color: #12142B; text-decoration: none">
+<svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" rx="9" fill="#12142B"/><path d="M10 23 L17 11 L24 23" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="17" cy="11" r="2.6" fill="#F08A1C"/><circle cx="10" cy="23" r="2.2" fill="#FFFFFF"/><circle cx="24" cy="23" r="2.2" fill="#FFFFFF"/></svg>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 21px; letter-spacing: -0.3px">Kovai<span style="color: #2B2FC7">Edge</span></span>
+</a>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px; font-size: 15px; font-weight: 500">
+<a href="#areas" style="color: #3A3D57">Areas</a>
+<a href="#projects" style="color: #3A3D57">Projects</a>
+<a href="#principles" style="color: #3A3D57">Principles</a>
+<a href="#community" style="color: #3A3D57">Community</a>
+<a href="#contact" style="color: #3A3D57">Contact</a>
+<a href="/indiMQ/" style="color: #3A3D57">IndiMQ</a>
+<a href="https://github.com/kovaiedge" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 10px; background: #12142B; color: #FFFFFF; text-decoration: none">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
+GitHub</a>
 </div>
-</main>
+</nav>
+</header>
 
-<footer><div class="wrap">
-  <span>© Kovai Edge</span>
-  <span><a href="/indiMQ/">IndiMQ</a> · <a href="https://github.com/kovaiedge">GitHub</a> · <a href="mailto:hello@kovaiedge.io">hello@kovaiedge.io</a></span>
-</div></footer>
+<!-- Hero -->
+<section id="top" style="max-width: 1200px; margin: 0 auto; padding: 88px 24px 72px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+<div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<span style="font-size: 14px; font-weight: 600; letter-spacing: 1.4px; text-transform: uppercase; color: #B0560A">Open-source community · Coimbatore</span>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 60px; line-height: 1.05; letter-spacing: -1.5px; font-weight: 700">Open-source technology at the edge.</h1>
+<p style="margin: 0; font-size: 19px; line-height: 1.6; color: #3A3D57; max-width: 600px">KovaiEdge is an open-source community for technology that runs close to the physical world: connected devices, on-device AI, securing industrial systems and sensing nature. We build it in the open, from Coimbatore.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a href="#areas" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 10px; background: #2B2FC7; color: #FFFFFF; font-weight: 600; font-size: 16px; text-decoration: none">Explore the areas</a>
+<a href="#community" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 10px; border: 1px solid #C9CCDB; color: #12142B; font-weight: 600; font-size: 16px; text-decoration: none">Join the community</a>
+</div>
+<p style="margin: 0; font-size: 14px; color: #5A5D75">Edge IoT · Edge AI · OT security · Nature tech</p>
+</div>
+
+<!-- Edge diagram -->
+<div aria-label="Where KovaiEdge works: machines and nature at the bottom, the edge in the middle, the cloud on top" role="img" style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 10px; padding: 28px; border-radius: 18px; background: #12142B; color: #FFFFFF">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9EA2C9; letter-spacing: 1px">CLOUD · SCADA · RESEARCH</div>
+<div style="display: flex; gap: 10px">
+<div style="flex: 1; padding: 14px; border-radius: 10px; background: #1F2244; font-size: 14px">Dashboards</div>
+<div style="flex: 1; padding: 14px; border-radius: 10px; background: #1F2244; font-size: 14px">Open datasets</div>
+</div>
+<div style="text-align: center; color: #F08A1C; font-size: 18px; line-height: 1" aria-hidden="true">↑ MQTT over TLS ↓</div>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9EA2C9; letter-spacing: 1px">THE EDGE</div>
+<div style="padding: 18px; border-radius: 12px; background: #2B2FC7; display: flex; flex-direction: column; gap: 6px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px">IndiMQ · Edge AI · OT security</span>
+<span style="font-size: 14px; color: #DADCFF">Messaging, models and protection on the gateway</span>
+</div>
+<div style="text-align: center; color: #F08A1C; font-size: 18px; line-height: 1" aria-hidden="true">↑ ↓</div>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9EA2C9; letter-spacing: 1px">MACHINES AND NATURE</div>
+<div style="display: flex; gap: 10px">
+<div style="flex: 1; padding: 14px; border-radius: 10px; background: #1F2244; font-size: 14px">PLCs</div>
+<div style="flex: 1; padding: 14px; border-radius: 10px; background: #1F2244; font-size: 14px">Sensors</div>
+<div style="flex: 1; padding: 14px; border-radius: 10px; background: #1F2244; font-size: 14px">Rivers, wildlife</div>
+</div>
+</div>
+</section>
+
+<!-- Areas -->
+<section id="areas" style="border-top: 1px solid #E6E8F0">
+<div style="max-width: 1200px; margin: 0 auto; padding: 88px 24px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 760px">
+<span style="font-size: 14px; font-weight: 600; letter-spacing: 1.4px; text-transform: uppercase; color: #B0560A">Areas</span>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 40px; line-height: 1.15; letter-spacing: -0.8px">Four areas, one edge</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #3A3D57">Each area builds on the same open pieces: MQTT, Sparkplug B and IndiMQ. A river sensor, an AI model and a security tool from KovaiEdge work together.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 12px; padding: 26px; border-radius: 16px; border: 1px solid #E0E2EC; background: #FFFFFF">
+<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#2B2FC7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2.5"/><circle cx="4" cy="6" r="2"/><circle cx="20" cy="6" r="2"/><circle cx="4" cy="18" r="2"/><circle cx="20" cy="18" r="2"/><path d="M6 7l4 3.5M18 7l-4 3.5M6 17l4-3.5M18 17l-4-3.5"/></svg>
+<span style="align-self: flex-start; padding: 4px 10px; border-radius: 999px; background: #E8E9FB; color: #2B2FC7; font-size: 13px; font-weight: 600">Active · flagship</span>
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px">Edge IoT</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #3A3D57">Brokers, protocols and gateway software. Home of IndiMQ and its C, C++, Python and Rust clients.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px; padding: 26px; border-radius: 16px; border: 1px solid #E0E2EC; background: #FFFFFF">
+<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#2B2FC7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></svg>
+<span style="align-self: flex-start; padding: 4px 10px; border-radius: 999px; background: #FDF0E3; color: #8A4307; font-size: 13px; font-weight: 600">Forming · maintainers wanted</span>
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px">Edge AI</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #3A3D57">Models that run on gateways and microcontrollers: anomaly detection on live MQTT streams and predictive maintenance.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px; padding: 26px; border-radius: 16px; border: 1px solid #E0E2EC; background: #FFFFFF">
+<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#2B2FC7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
+<span style="align-self: flex-start; padding: 4px 10px; border-radius: 999px; background: #FDF0E3; color: #8A4307; font-size: 13px; font-weight: 600">Forming · maintainers wanted</span>
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px">OT security</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #3A3D57">Securing industrial networks and devices: hardening guides, testing tools for MQTT and Modbus, and supply-chain templates.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px; padding: 26px; border-radius: 16px; border: 1px solid #E0E2EC; background: #FFFFFF">
+<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#2B2FC7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 6-14 15-14 0 9-6 15-14 15"/><path d="M5 19l8-8"/><path d="M3 21c2-1 3-1 5 0s3 1 5 0"/></svg>
+<span style="align-self: flex-start; padding: 4px 10px; border-radius: 999px; background: #FDF0E3; color: #8A4307; font-size: 13px; font-weight: 600">Forming · maintainers wanted</span>
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px">Nature tech</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #3A3D57">Low-cost sensing for rivers, soil and air, and early warning for human–wildlife conflict, such as elephants near villages and farms. Open hardware and open datasets for conservation work.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Projects -->
+<section id="projects" style="background: #F4F5FA; border-top: 1px solid #E6E8F0; border-bottom: 1px solid #E6E8F0">
+<div style="max-width: 1200px; margin: 0 auto; padding: 88px 24px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 720px">
+<span style="font-size: 14px; font-weight: 600; letter-spacing: 1.4px; text-transform: uppercase; color: #B0560A">Projects</span>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 40px; line-height: 1.15; letter-spacing: -0.8px">Flagship: IndiMQ and its family</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #3A3D57">A lightweight MQTT 3.1.1 and 5 broker in Rust, with clients in four languages that speak the same protocol features.</p>
+</div>
+
+<a href="/indiMQ/" style="display: flex; flex-wrap: wrap; gap: 32px; padding: 36px; border-radius: 18px; background: #FFFFFF; border: 1px solid #E0E2EC; color: #12142B; text-decoration: none">
+<div style="flex: 999 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #2B2FC7">kovaiedge/indimq</span>
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px">IndiMQ broker</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #3A3D57">MQTT broker for gateways and servers: TLS, WebSocket and QUIC listeners, clustering, persistence, a SQL rule engine with connectors, Sparkplug B, an MQTT-SN gateway, a dashboard and REST API. Every component is a build-time feature, from a 2.3 MB binary up.</p>
+</div>
+<div style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 10px; font-size: 15px; color: #3A3D57">
+<div style="display: flex; justify-content: space-between; gap: 12px; padding-bottom: 10px; border-bottom: 1px solid #ECEEF4"><span>Language</span><b style="color: #12142B">Rust</b></div>
+<div style="display: flex; justify-content: space-between; gap: 12px; padding-bottom: 10px; border-bottom: 1px solid #ECEEF4"><span>Packages</span><b style="color: #12142B">.deb · .rpm · Docker</b></div>
+<div style="display: flex; justify-content: space-between; gap: 12px; padding-bottom: 10px; border-bottom: 1px solid #ECEEF4"><span>Smallest build</span><b style="color: #12142B">2.3 MB</b></div>
+<div style="display: flex; justify-content: space-between; gap: 12px"><span>Licence</span><b style="color: #12142B">MIT OR Apache-2.0</b></div>
+</div>
+</a>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">
+<a href="https://github.com/kovaiedge/indimq-c" style="display: flex; flex-direction: column; gap: 8px; padding: 24px; border-radius: 14px; background: #FFFFFF; border: 1px solid #E0E2EC; color: #12142B; text-decoration: none">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #2B2FC7">indimq-c</span>
+<h3 style="margin: 0; font-size: 18px; font-weight: 600">C client</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3A3D57">C11, a portable platform layer for Linux, macOS, Zephyr, FreeRTOS and bare metal.</p>
+</a>
+<a href="https://github.com/kovaiedge/indimq-cpp" style="display: flex; flex-direction: column; gap: 8px; padding: 24px; border-radius: 14px; background: #FFFFFF; border: 1px solid #E0E2EC; color: #12142B; text-decoration: none">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #2B2FC7">indimq-cpp</span>
+<h3 style="margin: 0; font-size: 18px; font-weight: 600">C++ client</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3A3D57">C++17 on top of the C client: futures, RAII subscriptions, exceptions.</p>
+</a>
+<a href="https://github.com/kovaiedge/indimq-python" style="display: flex; flex-direction: column; gap: 8px; padding: 24px; border-radius: 14px; background: #FFFFFF; border: 1px solid #E0E2EC; color: #12142B; text-decoration: none">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #2B2FC7">indimq-python</span>
+<h3 style="margin: 0; font-size: 18px; font-weight: 600">Python client</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3A3D57">Asyncio, no dependencies, offline queue, Sparkplug B and MQTT-SN.</p>
+</a>
+<a href="https://github.com/kovaiedge/indiMQ/tree/main/crates/indimq-cli" style="display: flex; flex-direction: column; gap: 8px; padding: 24px; border-radius: 14px; background: #FFFFFF; border: 1px solid #E0E2EC; color: #12142B; text-decoration: none">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #2B2FC7">indimq pub · sub · req</span>
+<h3 style="margin: 0; font-size: 18px; font-weight: 600">Command-line client</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3A3D57">mosquitto-style options for testing and scripting, with any broker.</p>
+</a>
+</div>
+</div>
+</section>
+
+<!-- Principles -->
+<section id="principles" style="max-width: 1200px; margin: 0 auto; padding: 88px 24px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 720px">
+<span style="font-size: 14px; font-weight: 600; letter-spacing: 1.4px; text-transform: uppercase; color: #B0560A">Principles</span>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 40px; line-height: 1.15; letter-spacing: -0.8px">How we build</h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 10px; padding-top: 20px; border-top: 3px solid #2B2FC7">
+<h3 style="margin: 0; font-size: 19px; font-weight: 600">Edge first</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #3A3D57">Small binaries, low memory and store-and-forward, so a plant or a field station keeps working when the uplink does not.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; padding-top: 20px; border-top: 3px solid #2B2FC7">
+<h3 style="margin: 0; font-size: 19px; font-weight: 600">Open and permissive</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #3A3D57">MIT OR Apache-2.0, permissive dependencies only, so you can ship it inside your own products.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; padding-top: 20px; border-top: 3px solid #2B2FC7">
+<h3 style="margin: 0; font-size: 19px; font-weight: 600">Real problems first</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #3A3D57">Built with people who run plants, labs and field sites, and tested on real hardware.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; padding-top: 20px; border-top: 3px solid #2B2FC7">
+<h3 style="margin: 0; font-size: 19px; font-weight: 600">Secure supply chain</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #3A3D57">Signed releases, SBOMs, build provenance and a public security policy, in every area.</p>
+</div>
+</div>
+</section>
+
+<!-- Coimbatore -->
+<section style="background: #12142B; color: #FFFFFF">
+<div style="max-width: 1200px; margin: 0 auto; padding: 88px 24px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+<div style="flex: 999 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<span style="font-size: 14px; font-weight: 600; letter-spacing: 1.4px; text-transform: uppercase; color: #F5A14A">Built in Kovai</span>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 40px; line-height: 1.15; letter-spacing: -0.8px">From the city of mills, pumps and the Noyyal</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.65; color: #C8CAE4">Coimbatore, Kovai to locals, has made textiles, pumps, motors and machine parts for generations. It is also a city at the edge of the forest, where people and elephants share the land. KovaiEdge brings Kovai's engineering habit to open technology for factories, fields, rivers and forest edges: practical, measured and built to run for years.</p>
+</div>
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 12px; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #DADCFF">
+<div style="padding: 16px 18px; border-radius: 12px; background: #1F2244">$ indimq sub -t 'plant/#' -v</div>
+<div style="padding: 16px 18px; border-radius: 12px; background: #1F2244">plant/line1/temp 21.5</div>
+<div style="padding: 16px 18px; border-radius: 12px; background: #1F2244">river/site1/turbidity_ntu 12.4</div>
+</div>
+</div>
+</section>
+
+<!-- Community -->
+<section id="community" style="max-width: 1200px; margin: 0 auto; padding: 88px 24px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 720px">
+<span style="font-size: 14px; font-weight: 600; letter-spacing: 1.4px; text-transform: uppercase; color: #B0560A">Community</span>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 40px; line-height: 1.15; letter-spacing: -0.8px">Ask, contribute, sponsor</h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">
+<a href="https://github.com/kovaiedge/indiMQ/discussions" style="display: flex; flex-direction: column; gap: 8px; padding: 24px; border-radius: 14px; border: 1px solid #E0E2EC; color: #12142B; text-decoration: none">
+<h3 style="margin: 0; font-size: 18px; font-weight: 600">GitHub Discussions</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3A3D57">Questions and ideas, searchable for the next person.</p>
+<span style="font-size: 15px; font-weight: 600; color: #2B2FC7">Ask a question →</span>
+</a>
+<a href="https://github.com/kovaiedge/indiMQ/blob/main/CONTRIBUTING.md" style="display: flex; flex-direction: column; gap: 8px; padding: 24px; border-radius: 14px; border: 1px solid #E0E2EC; color: #12142B; text-decoration: none">
+<h3 style="margin: 0; font-size: 18px; font-weight: 600">Contribute</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3A3D57">Take a good first issue in any area, or propose a new working group.</p>
+<span style="font-size: 15px; font-weight: 600; color: #2B2FC7">Read the guide →</span>
+</a>
+<a href="https://github.com/sponsors/kovaiedge" style="display: flex; flex-direction: column; gap: 8px; padding: 24px; border-radius: 14px; border: 1px solid #E0E2EC; color: #12142B; text-decoration: none">
+<h3 style="margin: 0; font-size: 18px; font-weight: 600">Sponsor</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3A3D57">GitHub Sponsors or Open Collective, from $5 a month.</p>
+<span style="font-size: 15px; font-weight: 600; color: #2B2FC7">Become a sponsor →</span>
+</a>
+</div>
+</section>
+
+<!-- Contact -->
+<section id="contact" style="background: #F4F5FA; border-top: 1px solid #E6E8F0">
+<div style="max-width: 1200px; margin: 0 auto; padding: 72px 24px; display: flex; flex-wrap: wrap; gap: 40px; justify-content: space-between">
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 32px; letter-spacing: -0.6px">Talk to us</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #3A3D57">Paid support for IndiMQ, partnerships, research and college collaborations, and talks.</p>
+</div>
+<div style="flex: 1 1 380px; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 24px; font-size: 15px">
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="color: #5A5D75">General and support</span><a href="mailto:hello@kovaiedge.io" style="font-weight: 600">hello@kovaiedge.io</a></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="color: #5A5D75">Security reports</span><a href="mailto:security@kovaiedge.io" style="font-weight: 600">security@kovaiedge.io</a></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="color: #5A5D75">Sponsorship</span><a href="mailto:sponsors@kovaiedge.io" style="font-weight: 600">sponsors@kovaiedge.io</a></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="color: #5A5D75">Code of conduct</span><a href="mailto:conduct@kovaiedge.io" style="font-weight: 600">conduct@kovaiedge.io</a></div>
+</div>
+</div>
+</section>
+
+<!-- Footer -->
+<footer style="border-top: 1px solid #E6E8F0">
+<div style="max-width: 1200px; margin: 0 auto; padding: 28px 24px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; font-size: 14px; color: #5A5D75">
+<span>© 2026 KovaiEdge · Coimbatore, India</span>
+<div style="display: flex; flex-wrap: wrap; gap: 20px">
+<a href="https://github.com/kovaiedge" style="color: #5A5D75">GitHub</a>
+<a href="https://github.com/kovaiedge/indiMQ/blob/main/SECURITY.md" style="color: #5A5D75">Security</a>
+</div>
+</div>
+</footer>
+
+</div>
 </body>
 </html>
